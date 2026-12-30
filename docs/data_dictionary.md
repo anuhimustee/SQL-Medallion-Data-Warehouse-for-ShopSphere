@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Every column in the `ShopSphereDW` database, taken from the table definitions in the SQL scripts. The [cleaning log](data_cleaning_log.md) explains how values change between layers.
+Every column in the `ShopSphereDB` database, taken from the table definitions in the SQL scripts. The [cleaning log](data_cleaning_log.md) explains how values change between layers.
 
 - [Bronze](#bronze-raw-data)
 - [Silver](#silver-clean-data)
