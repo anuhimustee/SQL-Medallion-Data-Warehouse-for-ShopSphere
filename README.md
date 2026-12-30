@@ -3,7 +3,7 @@
 > [!NOTE]
 > ShopSphere is a fictional company and its data is synthetic, generated for a training programme. Any resemblance to a real business is coincidental. The business isn't real, but the work is: every business figure here comes from the SQL in this repository, run against the supplied files.
 
-![ShopSphere medallion data flow](visuals/shopsphere_medallion_flow.png)
+![ShopSphere medallion data flow](visuals/shopsphere_gold_erd.png)
 
 > *I combined 77,500 messy rows from a website and a mobile app into one SQL Server star schema, then used it to answer a $500,000 question: who should ShopSphere advertise to, on which channel, and with which products? The answer is 8,091 customers, 39.2% of buyers, who bring in 64.4% of identified customer revenue.*
 
