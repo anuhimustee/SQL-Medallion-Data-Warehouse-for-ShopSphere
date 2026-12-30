@@ -1,4 +1,4 @@
-# ShopSphere: SQL Medallion Data Warehouse (SQL Server)
+# SQL Medallion Data Warehouse (SQL Server) ShopSphere: 
 
 > [!NOTE]
 > ShopSphere is a fictional company and its data is synthetic, generated for a training programme. Any resemblance to a real business is coincidental. The business isn't real, but the work is: every business figure here comes from the SQL in this repository, run against the supplied files.
@@ -31,7 +31,7 @@
 
 ## 1. Project Overview
 
-**Context:** ShopSphere is an online retailer selling 80 products in six categories to customers in the United States, the United Kingdom, Germany and France. Its website and mobile app were built separately and never integrated, so each has its own product codes, status labels, date formats and currency symbols. *(Cohort 7, Data Engineering Programme. A guided training project.)*
+**Context:** ShopSphere is an online retailer selling 80 products in six categories to customers in the United States, the United Kingdom, Germany and France. Its website and mobile app were built separately and never integrated, so each has its own product codes, status labels, date formats and currency symbols. *(Culled Analytics Engineering Programme.)*
 
 **Problem Statement:** Marketing and Finance worked from two disconnected CSV exports. They could not say who their best customers were, whether promo codes worked, or which products to bundle. Leadership's question was: *if ShopSphere invests $500,000 in targeted digital advertising next quarter, who should it target, on which channel, and with which product bundles?*
 
@@ -70,7 +70,7 @@
 | Data Storage | Microsoft SQL Server (`ShopSphereDW`, with `bronze`, `silver` and `gold` schemas) |
 | Data Processing | T-SQL: `BULK INSERT`, stored procedures, `TRY_CAST`, CTEs, `ROW_NUMBER` |
 | Analysis | T-SQL: views, window functions (`NTILE`, `SUM() OVER`), self-joins, `GROUPING SETS` |
-| Diagrams | draw.io (the editable files are in [`visuals/`](visuals)) |
+| Diagrams | Drawn via draw.io. Check here: [`visuals/`](visuals/shopsphere_gold_erd)) |
 | Version Control | Git / GitHub |
 | Documentation | Markdown |
 
