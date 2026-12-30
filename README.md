@@ -92,15 +92,10 @@ ShopSphere-SQL-Medallion-Data-Warehouse/
 │   ├── 02_Silver_Layer.sql                   # Cleaning, standardising, flagging
 │   ├── 03_Gold_Layer.sql                     # Star schema and load
 │   ├── 04_Quality_Checks.sql                 # Checks for all three layers
-│   ├── 05_Data_Quality_Scorecard.sql         # Bronze vs Silver
-│   └── 06_Analysis.sql                       # KPIs and the four deliverables
+│   └── 05_Analysis.sql                       # KPIs and the four deliverables
 │
-├── results/
-│   ├── data_quality_scorecard.txt            # Output of script 05
-│   ├── analysis_results.txt                  # Output of script 06
-│   └── how_to_read_the_results.txt           # Rules and limits
 │
-├── visuals/                                  # ERD, data flow and result charts
+├── visuals/                                  # ERD
 │
 ├── docs/
 │   ├── data_dictionary.md                    # Every column in every layer
@@ -112,9 +107,9 @@ ShopSphere-SQL-Medallion-Data-Warehouse/
 
 **How to run:**
 1. Change the two file paths in `01_Bronze_Layer.sql` to where your copies of the CSV files are. SQL Server itself must be able to read that folder.
-2. Run scripts **00 to 06 in order** in SQL Server Management Studio.
+2. Run scripts **00 to 05 in order** in SQL Server Management Studio.
 
-> ⚠ `00_Create_Database.sql` drops and recreates `ShopSphereDW` if it already exists. To reload without dropping the database, run `EXEC bronze.load_bronze`, then the two Silver procedures, then `EXEC gold.load_gold`.
+> ⚠ `00_Create_Database.sql` drops and recreates `ShopSphereDB` if it already exists. To reload without dropping the database, run `EXEC bronze.load_bronze`, then the two Silver procedures, then `EXEC gold.load_gold`.
 
 ---
 
@@ -254,13 +249,24 @@ The work had two stages. First, **make the data trustworthy**: profile it, clean
 ### **Insight 1: Four customer segments bring in 64.4% of identified revenue**<br>
 Champion, Loyal, Potential Loyalist and At Risk customers number 8,091, or 39.2% of buyers. Champions average $906.09 each, against $85.88 for Lost customers. The At Risk group matters most for timing: 2,268 customers worth $966,041 have not ordered for about 350 days on average.
 
+| segment | customers | buys_on_both_channels | avg_orders | avg_recency_days | avg_spend_usd | total_revenue_usd | pct_of_customer_revenue |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Loyal | **2943** | **2241** | 3.8 | 65 | **591**.**000000** | **1739303**.27 | 22.**840000** |
+| Champion | **1412** | **1228** | 5.4 | 20 | **906**.**090000** | **1279404**.05 | 16.**800000** |
+| At Risk | **2268** | **1407** | 2.7 | **350** | **425**.**940000** | **966040**.98 | 12.**690000** |
+| Potential Loyalist | **1468** | **1146** | 3.9 | **198** | **624**.**240000** | **916383**.54 | 12.**040000** |
+
+
 ### **Insight 2: Customers who use both channels spend the most**<br>
 They average $506.57 each, against $306.60 for website-only customers and $173.40 for app-only customers, and they generate 62.0% of identified customer revenue. Neither source file could show this alone. *(People who buy more often have more chances to use both channels, so this does not prove that adding a channel raises spend.)*
 
-<img src="visuals/revenue_per_customer.png" alt="Average net revenue per customer by channel use" width="640">
-
 ### **Insight 3: The website earns twice as much as the app**<br>
 The website brings in $5.23 million (66.9%) and the app $2.58 million (33.1%). Average order value is $186.49 on the website and $119.75 in the app. Part of the gap is structural: a website order can hold several products, and an app transaction holds one.
+
+| channel | order_lines | total_revenue_usd | aov_usd |
+| --- | --- | --- | --- |
+| Website | **38157** | **5231238**.03 | **186**.**490000** |
+| Mobile App | **21573** | **2583374**.87 | **119**.**750000** |
 
 ### **Insight 4: Over a fifth of order value is cancelled or returned**<br>
 Customers placed $9.99 million of orders, but $2.18 million (21.8%) was cancelled or returned. The two channels fail differently. The website has the higher cancellation rate (16.65% against 10.09%), and the app has the higher return rate (10.01% against 5.47%).
@@ -268,15 +274,57 @@ Customers placed $9.99 million of orders, but $2.18 million (21.8%) was cancelle
 ### **Insight 5: Revenue was flat, with a strong year-end peak**<br>
 Net revenue was $3.93 million in 2023 and $3.89 million in 2024, down 1.1%. The brief describes growing revenue, and this data does not show it. November and December brought in about 24% of revenue in each year.
 
-<img src="visuals/monthly_revenue.png" alt="Net revenue by month, 2023 and 2024" width="640">
+| year_number | order_lines | monthly_revenue_usd | monthly_aov_usd |
+| --- | --- | --- | --- |
+| **2023** | **29898** | **3929377**.52 | **158**.**110000** |
+| **2024** | **29832** | **3885235**.38 | **156**.**840000** |
+
+| year_number | month_number | month_name | order_lines | monthly_revenue_usd | monthly_aov_usd |
+| --- | --- | --- | --- | --- | --- |
+| **2023** | 1 | January | **2667** | **353323**.07 | **157**.**310000** |
+| **2023** | 2 | February | **2301** | **295486**.15 | **155**.**600000** |
+| **2023** | 3 | March | **1931** | **260002**.91 | **160**.**690000** |
+| **2023** | 4 | April | **2016** | **270476**.32 | **162**.**250000** |
+| **2023** | 5 | May | **2056** | **267257**.35 | **156**.**290000** |
+| **2023** | 6 | June | **2311** | **315897**.07 | **165**.**650000** |
+| **2023** | 7 | July | **2407** | **321986**.61 | **160**.**110000** |
+| **2023** | 8 | August | **2411** | **296721**.33 | **147**.**920000** |
+| **2023** | 9 | September | **2147** | **284728**.73 | **158**.**450000** |
+| **2023** | 10 | October | **2374** | **315573**.26 | **163**.**930000** |
+| **2023** | 11 | November | **3325** | **444316**.58 | **159**.**250000** |
+| **2023** | 12 | December | **3952** | **503608**.14 | **153**.**730000** |
+| **2024** | 1 | January | **2652** | **348177**.76 | **157**.**900000** |
+| **2024** | 2 | February | **2476** | **310243**.40 | **150**.**970000** |
+| **2024** | 3 | March | **1967** | **267934**.30 | **164**.**280000** |
+| **2024** | 4 | April | **1913** | **249487**.13 | **154**.**770000** |
+| **2024** | 5 | May | **2102** | **268546**.08 | **152**.**670000** |
+| **2024** | 6 | June | **2135** | **279550**.15 | **155**.**220000** |
+| **2024** | 7 | July | **2278** | **294169**.44 | **156**.**390000** |
+| **2024** | 8 | August | **2470** | **314755**.89 | **153**.**990000** |
+| **2024** | 9 | September | **2166** | **291038**.25 | **161**.**330000** |
+| **2024** | 10 | October | **2266** | **304758**.50 | **162**.**540000** |
+| **2024** | 11 | November | **3341** | **442452**.37 | **160**.**950000** |
+| **2024** | 12 | December | **4066** | **514122**.11 | **153**.**190000** |
+
 
 ### **Insight 6: Promo codes show no visible effect on order value**<br>
-App orders average $120.49 with a code and $119.58 without, and basket size is almost the same (1.61 units against 1.60). The files do not record any discount given. If each code's named percentage was really taken off, the average would fall to $101.39.
+App orders average $120.49 with a code and $119.58 without, and basket size is almost the same (1.61 units against 1.60). The files do not record any discount given. 
+
+| promo_applied | order_lines | pct_of_orders | total_revenue_usd | aov_usd | avg_quantity |
+| --- | --- | --- | --- | --- | --- |
+| No Promo | **17472** | 80.**990000000000** | **2089236**.84 | **119**.**580000** | 1.6 |
+| Promo Applied | **4101** | 19.**010000000000** | **494138**.03 | **120**.**490000** | 1.61 |
 
 ### **Insight 7: No bundle is strong enough to call proven**<br>
 The top pair, Storage Bins and Basketball, appears in only 14 of 28,051 website orders. Its lift is 1.75, but about 8 orders would be expected by chance. With 80 products there are 3,160 possible pairs, so a few will look strong by luck.
 
-<img src="visuals/top_product_pairs.png" alt="Top five product pairs, actual orders against expected orders" width="640">
+| product_a_name | product_b_name | pair_frequency | expected_frequency | support_pct | confidence_a_to_b_pct | confidence_b_to_a_pct | lift |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Storage Bins Set of 6 | Basketball Official Size | 14 | 8.**000000000000** | 0.**049900000000** | 3.**070000000000** | 2.**840000000000** | 1.**7469000000000** |
+| Women's Yoga Pants | Cookbook Healthy Recipes | 12 | 7.**700000000000** | 0.**042800000000** | 2.**330000000000** | 2.**860000000000** | 1.**5532000000000** |
+| Jump Rope Speed | Bike Lock Heavy Duty | 13 | 8.**600000000000** | 0.**046300000000** | 2.**610000000000** | 2.**700000000000** | 1.**5193000000000** |
+| Throw Pillow Set of 4 | Tennis Racket Beginner | 12 | 8.**100000000000** | 0.**042800000000** | 2.**600000000000** | 2.**450000000000** | 1.**4900000000000** |
+| Men's Cotton T-Shirt Classic | Towel Set 8-Piece | 11 | 7.**600000000000** | 0.**039200000000** | 2.**230000000000** | 2.**540000000000** | 1.**4455000000000** |
 
 ---
 
