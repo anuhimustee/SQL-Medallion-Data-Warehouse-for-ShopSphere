@@ -369,7 +369,7 @@ The top pair, Storage Bins and Basketball, appears in only 14 of 28,051 website 
 - **Bundles are weak evidence**, for the reasons in Insight 7.
 - **Guest checkouts are not in the segments.** They add about $200,000 of net revenue that can't be linked to a customer.
 - **Synthetic data.** Patterns reflect how the data was generated and shouldn't be used as retail benchmarks.
-- **Test environment.** The saved results were produced on SQL Server 2022 for Linux, which doesn't support the `CODEPAGE` option in `01_Bronze_Layer.sql`. That option is for Windows and was not covered by that run.
+
 
 > *The goal here is pre-emptive Q&A. What would a thoughtful skeptic push back on? Document the answer here, before they ask.*
 
@@ -377,12 +377,14 @@ The top pair, Storage Bins and Basketball, appears in only 14 of 28,051 website 
 
 ## 12. Future Enhancements
 
+Ways to make it better and enhance analysis
+
 - [ ] Add product cost, so the analysis can move from revenue to profit
 - [ ] Load campaign cost and response data, to measure ad return by segment
 - [ ] Replace the fixed exchange rates with a dated rate table
 - [ ] Store the discount amount for each promo code used in the app
-- [ ] Load only new or changed rows, instead of a full reload each time
-- [ ] Build a Power BI dashboard on the Gold layer
+- [ ] Load only new or changed rows, instead of a full reload each time *Adopting Incremental Loading Mechnism*
+- [ ] Build a Power BI dashboard on the Gold layer (Probably Next Project)
 
 ---
 
@@ -390,25 +392,24 @@ The top pair, Storage Bins and Basketball, appears in only 14 of 28,051 website 
 
 | Deliverable | Description | Location |
 |-------------|-------------|----------|
-| SQL pipeline | 7 numbered scripts, from database setup to final analysis | [`sql/`](sql) |
-| Data quality scorecard | Bronze compared with Silver, for both sources | [`results/data_quality_scorecard.txt`](results/data_quality_scorecard.txt) |
-| Analysis results | Saved output of the analysis queries | [`results/analysis_results.txt`](results/analysis_results.txt) |
+| SQL pipeline | 5 numbered scripts, from database setup to final analysis | [`sql/`](sql) |
 | Evidence log | Every business question, with its query and answer | [`docs/evidence_log.md`](docs/evidence_log.md) |
 | Data cleaning log | Every issue found, its count and its treatment | [`docs/data_cleaning_log.md`](docs/data_cleaning_log.md) |
 | Data dictionary | Every column in Bronze, Silver and Gold | [`docs/data_dictionary.md`](docs/data_dictionary.md) |
-| Diagrams and charts | ERD and data flow, with editable draw.io files, plus three result charts | [`visuals/`](visuals) |
+| Diagrams and charts | ERD | [`visuals/`](visuals) |
 
 ---
 
 ## 14. Author
 
 **Sir Mustee**<br>
-Data Analyst • Logistics Analyst • Supply Chain Analyst
+Data Analyst • Supply Chain Analyst & Logistics Analyst 
 
 - 🔗 [LinkedIn](https://www.linkedin.com/in/anuhi-mustapha/)
-- 💼 [Portfolio](https://anuhimustee.netlify.app)
+- 💼 [Portfolio Web Link](https://anuhimustee.netlify.app)
 - ✍ [Medium](https://medium.com/@helloanuhi)
 
 ---
 
-> ***Last updated: December 2026***
+> ***Last updated: Dec 2026***
+
